@@ -1,0 +1,22 @@
+2025-08-05 15:50:00 [logging_middleware._process_log_outputs:143]-[INFO]:
+====================================================================================================
+🅰️ <API>: CreateOrderAPI 创建新订单
+🚀 <Request>
+     URL: http://127.0.0.1:9999/api/orders
+     Method: POST
+     Request Json: {'id': 3, 'user_id': 3, 'products': [{'product_id': 3, 'quantity': 2}], 'total_price': 1998.0, 'status': '待付款', 'created_at': '2025-08-05T15:50:00.214415'}
+✅ <Response>
+     Response Body: {'ret_code': 0, 'message': '订单创建成功', 'data': {'id': 3, 'user_id': 3, 'products': [{'product_id': 3, 'quantity': 2}], 'total_price': 1998.0, 'status': '待付款', 'created_at': '2025-08-05T15:50:00.214415'}}
+     Elapsed: 0.00172s
+====================================================================================================
+2025-08-05 15:50:00 [logging_middleware._process_log_outputs:143]-[INFO]:
+====================================================================================================
+🅰️ <API>: CreateOrderAPI 创建新订单
+🚀 <Request>
+     URL: http://127.0.0.1:9999/api/orders
+     Method: POST
+     Request Json: {'id': 3, 'user_id': 3, 'products': [{'product_id': 3, 'quantity': 2}], 'total_price': 1998.0, 'status': '待付款', 'created_at': '2025-08-05T15:50:00.214415'}
+✅ <Response>
+     Response Body: {'ret_code': 0, 'message': '订单创建成功', 'data': {'id': 3, 'user_id': 3, 'products': [{'product_id': 3, 'quantity': 2}], 'total_price': 1998.0, 'status': '待付款', 'created_at': '2025-08-05T15:50:00.214415'}}
+     Elapsed: 0.00172s
+====================================================================================================

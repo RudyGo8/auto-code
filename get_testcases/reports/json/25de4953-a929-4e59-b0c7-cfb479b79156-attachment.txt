@@ -1,0 +1,22 @@
+2025-08-05 15:50:00 [logging_middleware._process_log_outputs:143]-[INFO]:
+====================================================================================================
+🅰️ <API>: UploadAvatarAPI 上传用户头像
+🚀 <Request>
+     URL: http://127.0.0.1:9999/api/users/1/avatar
+     Method: PATCH
+     Request Json: {'file_name': 'avatar.png', 'file_size': 2048, 'file_type': 'image/png'}
+✅ <Response>
+     Response Body: {'ret_code': 0, 'message': '头像上传成功', 'data': {'file_id': 'avatar_1_20250805155000', 'file_name': 'avatar.png', 'file_size': 2048, 'file_type': 'image/png', 'upload_time': '2025-08-05T15:50:00.344368', 'download_url': 'https://example.com/files/avatar_1_20250805155000'}}
+     Elapsed: 0.001501s
+====================================================================================================
+2025-08-05 15:50:00 [logging_middleware._process_log_outputs:143]-[INFO]:
+====================================================================================================
+🅰️ <API>: UploadAvatarAPI 上传用户头像
+🚀 <Request>
+     URL: http://127.0.0.1:9999/api/users/1/avatar
+     Method: PATCH
+     Request Json: {'file_name': 'avatar.png', 'file_size': 2048, 'file_type': 'image/png'}
+✅ <Response>
+     Response Body: {'ret_code': 0, 'message': '头像上传成功', 'data': {'file_id': 'avatar_1_20250805155000', 'file_name': 'avatar.png', 'file_size': 2048, 'file_type': 'image/png', 'upload_time': '2025-08-05T15:50:00.344368', 'download_url': 'https://example.com/files/avatar_1_20250805155000'}}
+     Elapsed: 0.001501s
+====================================================================================================
