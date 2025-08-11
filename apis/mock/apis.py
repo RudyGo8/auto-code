@@ -2,9 +2,9 @@ from typing import Optional, Dict, List, Any
 from datetime import datetime
 
 from attrs import define, field
-
-from get_define.api_object import BaseAPIObject
 from tools.router import router
+from get_define.api_object import BaseAPIObject
+
 from .models import (
     UserListResponse,
     GenericResponse,

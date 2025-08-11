@@ -1,6 +1,7 @@
 from typing import Union
 
-from get_testcases.login_apis import LoginAPI
+# from get_testcases.login_apis import LoginAPI
+from apis.mock.apis import LoginAPI
 from tools.http_client import HTTPClient
 from tools.session import BaseLogin
 
@@ -25,3 +26,5 @@ class Login(BaseLogin):
             'Authorization': f'Bearer {token}'
         }
         return headers
+
+

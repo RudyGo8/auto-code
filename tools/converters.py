@@ -3,7 +3,6 @@
 # __author:"super"
 # @time:2025/7/25 14:07
 
-# --coding:utf-8--
 from __future__ import annotations
 from typing import TypeVar, TYPE_CHECKING, Optional, Type, Any, get_args, Union, Dict
 from datetime import datetime, date, time

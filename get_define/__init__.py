@@ -6,11 +6,11 @@ from emoji import emojize
 from pyfiglet import Figlet
 from colorama import Fore, Style
 
-__version__ = "1.1"
+__version__ = "1.250805"
 __description__ = "Docs as code, Auto as Finish by super."
 __image__ = emojize(fr"""        {__description__}
                                   :rocket: :rocket: :rocket:
-                                  version:{__version__}
+                             version:{__version__}
 """)
 
 f = Figlet(font='slant')

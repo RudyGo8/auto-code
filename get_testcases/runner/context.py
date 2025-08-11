@@ -2,7 +2,7 @@ import contextlib
 from typing import Generator
 
 from get_testcases.config_handlers import set_conf_file
-from get_testcases.runner.reporting import clean_allure_json
+# from get_testcases.runner.reporting_backend_delete import clean_allure_json
 from hook_manager import cli_hook, session_hook
 from tools._printer import printer
 from tools.session import Session
@@ -20,7 +20,7 @@ def setup(run_config: RunConfig):
     run_mode = run_config.run_mode
     config.set("run_mode", run_mode)
     Session.set_session_vars(login_obj=run_config.login_obj)
-    clean_allure_json()
+    # clean_allure_json()
 
     if cli_hook.custom_kwargs:
         cli_hook.run()

@@ -1,0 +1,12 @@
+2025-08-07 20:09:23 [logging_middleware._process_log_outputs:141]-[DEBUG]:
+====================================================================================================
+🅰️ <API>: GetSystemStatusAPI 获取系统状态
+🚀 <Request>
+     URL: http://127.0.0.1:9999/api/system/status
+     Method: GET
+     Headers: {'User-Agent': 'python-requests/2.31.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhb21ha2VyIiwiZXhwIjoxNzU0NTk5MTYzfQ.g5rmanWj7TuI22hBmg3fg1_Qe7mmQ10vL6ZqAXGmkQE'}
+✅ <Response>
+     Status Code: 200
+     Response Body: {'ret_code': 0, 'message': 'success', 'data': {'status': 'running', 'version': '1.0.0', 'uptime': '3天12小时', 'cpu_usage': 35.2, 'memory_usage': 42.8, 'user_count': 15, 'product_count': 3, 'order_count': 14}}
+     Elapsed: 0.001772s
+====================================================================================================

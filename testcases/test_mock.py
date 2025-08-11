@@ -1,25 +1,6 @@
-# import pytest
-#
-# from apis.mock.users.apis import (
-#     GetUsersApiUsersGetAPI
-# )
-#
-#
-# @pytest.mark.mock_api
-# def test_get_users_api():
-#     """测试获取用户列表API"""
-#     query_params = GetUsersApiUsersGetAPI.QueryParams(limit=2)
-#     res = GetUsersApiUsersGetAPI(query_params=query_params).send()
-#
-#     assert res.response_model.ret_code == 0
-#     assert len(res.response_model.data) <= 2
-#     assert res.response_model.total >= 0
-
-
-from datetime import datetime
-
 import pytest
 
+from datetime import datetime
 from apis.mock.apis import (
     GetUserAPI,
     GetUsersAPI,

@@ -42,6 +42,6 @@ class Conf:
 
 # allure
 class Allure:
-    JSON_DIR = "reports/json"
-    HTML_DIR = "reports/html"
+    JSON_DIR = "reports_backend_delete/json"
+    HTML_DIR = "reports_backend_delete/html"
 

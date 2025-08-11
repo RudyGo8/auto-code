@@ -16,6 +16,7 @@ from tools.utils import load_yaml
 from rich.console import Console, Theme
 from get_define.parser import OpenAPIParser
 
+
 custom_theme = Theme({
     "primary": "#7B61FF",
     "secondary": "#00C7BE",
@@ -146,6 +147,7 @@ def handle_gen_models(spec: Optional[str],
         justify="center"
     )
 
+
     with console.status("[primary]🚀 Initializing...[/]", spinner="dots") as status:
         status.update("[gradient(75)]🔨 OpenAPI数据解析中...[/]")
         parser = OpenAPIParser(doc, config=config, console=console)
@@ -164,8 +166,9 @@ def handle_gen_models(spec: Optional[str],
 if __name__ == "__main__":
     # Todo 1.生成模型
     handle_gen_models(
+        # spec="http://172.16.3.232:31860/v2/api-docs?group=1.0",
         spec="http://127.0.0.1:9999/api/aomaker-openapi.json",
-        output="F:/Python_all/Test_Development/AutoCode/apis/mock",
+        output="F:/ShiXi_Log/MaBang20254-2025/Auto_Test_Code/AutoCode/apis/warehouse",
         class_name_strategy="operation_id",
         custom_strategy=None,
         base_api_class="get_define.api_object.BaseAPIObject",

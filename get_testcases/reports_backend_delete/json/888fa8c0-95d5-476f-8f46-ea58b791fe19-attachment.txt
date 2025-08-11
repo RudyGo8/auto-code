@@ -1,0 +1,25 @@
+2025-08-07 17:56:39 [logging_middleware._process_log_outputs:141]-[DEBUG]:
+====================================================================================================
+🅰️ <API>: AddProductCommentAPI 添加产品评论
+🚀 <Request>
+     URL: http://127.0.0.1:9999/api/products/1/comments
+     Method: POST
+     Headers: {'User-Agent': 'python-requests/2.31.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhb21ha2VyIiwiZXhwIjoxNzU0NTkxMTk5fQ.gd5DQ7oWCPWLi2TaillJljJJ2MKeLNk52N-bppiuP2Y'}
+     Request Json: {'id': 6, 'product_id': 1, 'user_id': 3, 'content': '测试删除评论', 'rating': 4, 'created_at': '2025-08-07T17:56:39.523350'}
+✅ <Response>
+     Status Code: 200
+     Response Body: {'ret_code': 0, 'message': '评论添加成功', 'data': {'id': 6, 'product_id': 1, 'user_id': 3, 'content': '测试删除评论', 'rating': 4, 'created_at': '2025-08-07T17:56:39.523350'}}
+     Elapsed: 0.001626s
+====================================================================================================
+2025-08-07 17:56:39 [logging_middleware._process_log_outputs:141]-[DEBUG]:
+====================================================================================================
+🅰️ <API>: DeleteCommentAPI 删除评论
+🚀 <Request>
+     URL: http://127.0.0.1:9999/api/comments/6
+     Method: DELETE
+     Headers: {'User-Agent': 'python-requests/2.31.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhb21ha2VyIiwiZXhwIjoxNzU0NTkxMTk5fQ.gd5DQ7oWCPWLi2TaillJljJJ2MKeLNk52N-bppiuP2Y'}
+✅ <Response>
+     Status Code: 200
+     Response Body: {'ret_code': 0, 'message': '评论删除成功'}
+     Elapsed: 0.001283s
+====================================================================================================

@@ -17,7 +17,7 @@ def _handle_login(skip_login: bool):
         return
     sys.path.append(os.getcwd())
     # Todo 登录要改
-    exec('from login import Login')
+    exec('from get_testcases.login import Login')
     login_obj = locals()['Login']()
     return login_obj
 
@@ -98,4 +98,5 @@ def main_run(env: str = None,
 
 
 if __name__ == '__main__':
-    main_run(env="mock", pytest_args=['-m mock_api'])
+    # main_run(env="int_api", pytest_args=['-m warehouse_api'], log_level="debug")
+    main_run(env="mock", pytest_args=['-m mock_api'], log_level="debug")

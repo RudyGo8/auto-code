@@ -4,6 +4,13 @@ mock:
   account:
     user: aomaker
     pwd: '123456'
+#env: int_api
+#warehouse:
+#  base_url: 172.16.3.232:31860
+#  account:
+#    user: mabangtest
+#    pwd: 'mabang@3.0'
+
 #env: orders_api
 #orders_api:
 #  base_url: http://127.0.0.1:9999

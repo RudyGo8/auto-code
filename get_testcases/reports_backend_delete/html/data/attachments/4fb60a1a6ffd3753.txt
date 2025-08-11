@@ -1,0 +1,13 @@
+2025-08-07 20:37:18 [logging_middleware._process_log_outputs:141]-[DEBUG]:
+====================================================================================================
+🅰️ <API>: UploadAvatarAPI 上传用户头像
+🚀 <Request>
+     URL: http://127.0.0.1:9999/api/users/1/avatar
+     Method: PATCH
+     Headers: {'User-Agent': 'python-requests/2.31.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhb21ha2VyIiwiZXhwIjoxNzU0NjAwODM4fQ.fe9Yp4ih6IclbylbsieaPbYHHbfEP0PaNPgKqy71VH8'}
+     Request Json: {'file_name': 'avatar.png', 'file_size': 2048, 'file_type': 'image/png'}
+✅ <Response>
+     Status Code: 200
+     Response Body: {'ret_code': 0, 'message': '头像上传成功', 'data': {'file_id': 'avatar_1_20250807203718', 'file_name': 'avatar.png', 'file_size': 2048, 'file_type': 'image/png', 'upload_time': '2025-08-07T20:37:18.905318', 'download_url': 'https://example.com/files/avatar_1_20250807203718'}}
+     Elapsed: 0.001485s
+====================================================================================================

@@ -13,12 +13,12 @@ if __name__ == "__main__":
         description=textwrap.dedent("""
             极简版 OpenAPI → attrs 模型生成器
             例子：
-              python run.py -s swagger.json -o apis
+              python run.py -s swagger.json -o apis1111
         """)
     )
     # ,default='http://127.0.0.1:9999/api/aomaker-openapi.json'
     ap.add_argument("-s", "--spec", required=False, help="OpenAPI 规范文件路径（JSON/YAML/URL）")
-    ap.add_argument("-o", "--output", help="输出目录")  # , default="apis"
+    ap.add_argument("-o", "--output", help="输出目录")  # , default="apis1111"
     ap.add_argument("-c", "--class-name-strategy", default="operation_id",
                     choices=["operation_id", "summary", "tags"],
                     help="类名生成策略")

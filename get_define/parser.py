@@ -9,9 +9,10 @@ from conf.config import OpenAPIConfig
 from get_define.models import Parameter, APIGroup, Operation, Endpoint, DataModel, Import, Reference, MediaTypeEnum, \
     DataModelField, RequestBody, DataType, MediaType, JsonSchemaObject, Response
 from tools.jsonschema import JsonSchemaParser, is_python_keyword
-from rich.console import Console
+from rich.console import Console, Theme
 from tools.compat import SwaggerAdapter
 from tools.log import logger
+
 
 SUPPORTED_CONTENT_TYPES = [
     MediaTypeEnum.JSON.value,
@@ -23,10 +24,22 @@ SUPPORTED_CONTENT_TYPES = [
     MediaTypeEnum.TEXT.value,
     MediaTypeEnum.HTML.value
 ]
+custom_theme = Theme({
+    "primary": "#7B61FF",
+    "secondary": "#00C7BE",
+    "success": "#34D399",
+    "warning": "#FBBF24",
+    "error": "#EF4444",
+    "highlight": "#F472B6",
+    "muted": "#94A3B8",
+    "accent": "#38BDF8",
+    "gradient_start": "#8B5CF6",
+    "gradient_end": "#EC4899"
+})
 
 
 class OpenAPIParser(JsonSchemaParser):
-    def __init__(self, openapi_data: Dict, config: OpenAPIConfig = None, console: Console = None):
+    def __init__(self, openapi_data: Dict, config: OpenAPIConfig = None, console: Console = custom_theme):
         if SwaggerAdapter.is_swagger(openapi_data):
             openapi_data = SwaggerAdapter.adapt(openapi_data)
         components = openapi_data.get("components", {})
@@ -50,6 +63,7 @@ class OpenAPIParser(JsonSchemaParser):
 
     def parse(self) -> List[APIGroup]:
         """主解析流程"""
+
         paths = self.openapi_data.get('paths', {})
         total_paths = len(paths)
         for idx, (path, path_item) in enumerate(paths.items(), 1):
@@ -62,6 +76,7 @@ class OpenAPIParser(JsonSchemaParser):
                         f"[accent]{method.upper()}[/] "
                         f"[muted]on[/] "
                         f"[accent]{path}[/] "
+                        f"[]"
                         f"[muted]({idx}/{total_paths})[/]"
                     )
                 operation = Operation.model_validate(op_data)
@@ -74,6 +89,7 @@ class OpenAPIParser(JsonSchemaParser):
                     self.api_groups[tag].add_endpoint(endpoint)
                     self.api_groups[tag].collect_models(self.model_registry)
         # self._organize_models()
+
         return list(self.api_groups.values())
 
     def parse_endpoint(self, path: str, method: str, operation: Operation) -> Endpoint:

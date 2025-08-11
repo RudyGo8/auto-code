@@ -8,6 +8,7 @@ from get_testcases.config_handlers import EnvVars
 from tools.storage import config, cache
 
 
+
 class BaseLogin(metaclass=ABCMeta):
     env_vars = EnvVars()
 

@@ -10,6 +10,7 @@ from tools.utils import HandleIni
 def _get_pytest_ini() -> list:
     conf = HandleIni(PYTEST_INI_DIR)
     print(PYTEST_INI_DIR)
+
     try:
         pytest_opts = conf.get('pytest', 'addopts')
     except NoOptionError:
@@ -61,6 +62,7 @@ def make_args_group(args: list, extra_pytest_args: list):
         pytest_args.extend(extra_pytest_args)
         pytest_args_group.append(pytest_args)
         yield pytest_args_group[-1]
+
 
 if __name__ == '__main__':
     print(_get_pytest_ini())

@@ -1,0 +1,12 @@
+2025-08-11 13:12:18 [logging_middleware._process_log_outputs:141]-[DEBUG]:
+====================================================================================================
+🅰️ <API>: GetUserAPI 获取单个用户信息
+🚀 <Request>
+     URL: http://127.0.0.1:9999/api/users/1
+     Method: GET
+     Headers: {'User-Agent': 'python-requests/2.31.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'}
+✅ <Response>
+     Status Code: 401
+     Response Body: {'detail': '缺少认证信息'}
+     Elapsed: 0.00099s
+====================================================================================================

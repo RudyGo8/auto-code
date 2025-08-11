@@ -13,11 +13,11 @@ def printer(start_msg, end_msg):
     def decorator(func):
         @functools.wraps(func)
         def wrapper(*args, **kwargs):
-            console.print(f"[bold blue]<AoMaker> :hourglass_flowing_sand: {start_msg}[/bold blue]")
+            console.print(f"[bold blue]<AutoCode> :hourglass_flowing_sand: {start_msg}[/bold blue]")
 
             result = func(*args, **kwargs)
             if result != 1:
-                console.print(f"[bold green]<AoMaker> :white_check_mark: {end_msg}[/bold green]")
+                console.print(f"[bold green]<AutoCode> :white_check_mark: {end_msg}[/bold green]")
 
             return result
 

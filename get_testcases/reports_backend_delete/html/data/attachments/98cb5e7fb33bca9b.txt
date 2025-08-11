@@ -1,0 +1,12 @@
+2025-08-07 20:29:36 [logging_middleware._process_log_outputs:141]-[DEBUG]:
+====================================================================================================
+🅰️ <API>: GetProductAPI 获取单个产品信息
+🚀 <Request>
+     URL: http://127.0.0.1:9999/api/products/1
+     Method: GET
+     Headers: {'User-Agent': 'python-requests/2.31.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhb21ha2VyIiwiZXhwIjoxNzU0NjAwMzc2fQ._3p1-WltCLwn9yLwrXDUScKMZe8zam7MP4WToxircEM'}
+✅ <Response>
+     Status Code: 200
+     Response Body: {'ret_code': 0, 'message': 'success', 'data': {'id': 1, 'name': '笔记本电脑', 'price': 5999.0, 'description': '高性能笔记本', 'stock': 100, 'category': '电子产品'}}
+     Elapsed: 0.001481s
+====================================================================================================

@@ -1,0 +1,12 @@
+2025-08-07 19:59:00 [logging_middleware._process_log_outputs:141]-[DEBUG]:
+====================================================================================================
+🅰️ <API>: GetUserDetailAPI 获取用户详细信息
+🚀 <Request>
+     URL: http://127.0.0.1:9999/api/user_details/1
+     Method: GET
+     Headers: {'User-Agent': 'python-requests/2.31.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhb21ha2VyIiwiZXhwIjoxNzU0NTk4NTQwfQ.tFvklDtsXlB-a5nJa8mBh_BtLB41gvqRzY5A8WQKCtU'}
+✅ <Response>
+     Status Code: 200
+     Response Body: {'ret_code': 0, 'message': 'success', 'data': {'user_id': 1, 'address': {'street': '人民路123号', 'city': '上海', 'province': '上海', 'postal_code': '200001', 'country': '中国'}, 'phone': '13800138000', 'birth_date': '1990-01-01T00:00:00', 'tags': ['VIP', '常客'], 'preferences': {'theme': 'dark', 'newsletter': True}}}
+     Elapsed: 0.001344s
+====================================================================================================

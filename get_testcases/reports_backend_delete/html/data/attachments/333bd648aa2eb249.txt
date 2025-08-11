@@ -1,0 +1,13 @@
+2025-08-07 20:09:23 [logging_middleware._process_log_outputs:141]-[DEBUG]:
+====================================================================================================
+🅰️ <API>: UpdateOrderStatusAPI 更新订单状态
+🚀 <Request>
+     URL: http://127.0.0.1:9999/api/orders/1/status
+     Method: PUT
+     Headers: {'User-Agent': 'python-requests/2.31.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhb21ha2VyIiwiZXhwIjoxNzU0NTk5MTYzfQ.g5rmanWj7TuI22hBmg3fg1_Qe7mmQ10vL6ZqAXGmkQE'}
+     Request Json: {'status': '已发货'}
+✅ <Response>
+     Status Code: 200
+     Response Body: {'ret_code': 0, 'message': '订单状态更新成功'}
+     Elapsed: 0.001728s
+====================================================================================================

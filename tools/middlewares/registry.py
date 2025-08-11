@@ -49,14 +49,27 @@ class MiddlewareRegistry:
                  options: Dict[str, Any] = None) -> MiddlewareCallable:
         """注册一个中间件"""
         middleware_name = name or middleware.__name__
-        # 创建 MiddlewareConfig 实例
-        self.middleware_configs[middleware_name] = MiddlewareConfig(
-            name=middleware_name,
-            middleware=middleware,
-            enabled=enabled,
-            priority=priority,
-            options=options or {}
-        )
+
+        if middleware_name in self.middleware_configs:
+            config = self.middleware_configs[middleware_name]
+            self.middleware_configs[middleware_name] = config.model_copy(
+                update={
+                    "middleware": middleware,
+                    "enabled": enabled,
+                    "priority": priority,
+                    "options": options or {}
+                }
+            )
+        else:
+
+            # 创建 MiddlewareConfig 实例
+            self.middleware_configs[middleware_name] = MiddlewareConfig(
+                name=middleware_name,
+                middleware=middleware,
+                enabled=enabled,
+                priority=priority,
+                options=options or {}
+            )
         self._rebuild_active_middlewares()
         return middleware
 
@@ -107,7 +120,16 @@ class MiddlewareRegistry:
             key=lambda c: c.priority,
             reverse=True  # 高优先级先执行
         )
-        self.active_middlewares = [config.middleware for config in active_configs]
+        # 确保没有重复的中间件
+        unique_middlewares = []
+        seen = set()
+        for config in active_configs:
+            middleware_id = id(config.middleware)
+            if middleware_id not in seen:
+                unique_middlewares.append(config.middleware)
+                seen.add(middleware_id)
+        self.active_middlewares = unique_middlewares
+
 
     def get_middlewares(self) -> List[MiddlewareCallable]:
         """获取所有活动中间件"""
@@ -186,6 +208,9 @@ def register_internal_middlewares():
 
 def init_middlewares():
     """初始化中间件系统"""
+    if hasattr(init_middlewares, "_initialized"):
+        return
+
     register_internal_middlewares()
 
     if os.path.exists(MIDDLEWARES_DIR):
@@ -193,3 +218,6 @@ def init_middlewares():
 
     custom_middleware_config = load_middleware_config()
     apply_middleware_config(custom_middleware_config)
+
+    # 标记已初始化
+    init_middlewares._initialized = True

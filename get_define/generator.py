@@ -2,12 +2,13 @@
 #-*- coding: utf-8 -*-
 # __author:"super"
 # @time:2025/7/23 17:55
-
+import time
 import black
 from collections import defaultdict
 from pathlib import Path
 from typing import List, Dict, Set
 
+# from tools.translate_script import translate_text
 from rich.console import Console
 
 from conf.config import OpenAPIConfig
@@ -308,6 +309,7 @@ class Generator:
         self.env.tests['datamodel'] = self.render_utils.is_datamodel
         self.env.tests['datatype'] = self.render_utils.is_datatype
 
+
     def generate(self, api_groups: List[APIGroup]):
         """生成所有API组的代码"""
         total_groups = len(api_groups)
@@ -319,14 +321,16 @@ class Generator:
                     f"[muted]package[/] "
                     f"([muted]{idx}/{total_groups}[/])"
                 )
-            self._generate_package(api_group.tag, api_group)
-        # for api_group in api_groups:
-        #     self._generate_package(api_group.tag, api_group)
+            self._generate_package(api_group.tag, api_group, api_groups)
 
-    def _generate_package(self, tag: str, api_group: APIGroup) -> None:
+    def _generate_package(self, tag: str, api_group: APIGroup, api_groups: List[APIGroup]) -> None:
         """为每个tag生成一个Python包"""
+        # 翻译tag包
+        # translated_tag = translate_text(tag)
         endpoints = api_group.endpoints
-        package_dir = self.output_dir / tag
+        idx = api_groups.index(api_group) + 1
+        package_dir = self.output_dir / f"a{idx:02d}_{tag}"
+        # package_dir = self.output_dir / tag
         package_dir.mkdir(parents=True, exist_ok=True)
 
         # 生成导入语句
@@ -417,7 +421,6 @@ class Generator:
             for i in range(start, end):
                 print(f"{i}: {lines[i]}")
             raise e
-
 
 if __name__ == '__main__':
     print(Path(__file__).parent.parent / "conf" / "template")

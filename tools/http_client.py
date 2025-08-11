@@ -36,7 +36,9 @@ class CachedResponse:
 class HTTPClient:
     def __init__(self, middlewares: List[MiddlewareCallable] = None):
         self.session = requests.Session()
-        init_middlewares()
+        if not hasattr(HTTPClient, '_middlewares_initialized'):
+            init_middlewares()
+            HTTPClient._middlewares_initialized = True
         self.middlewares = registry.active_middlewares
         if middlewares:
             self.middlewares.extend(middlewares)
@@ -55,7 +57,10 @@ class HTTPClient:
             return CachedResponse(raw_response)
 
         call_next = send
-        for middleware in reversed(self.middlewares):
+        # 通过打印调试信息来确认中间件数量
+        # print(f"DEBUG: 构建中间件链，当前中间件数量: {len(self.middlewares)}")  # 临时调试信息
+        for i, middleware in enumerate(reversed(self.middlewares)):
+            # print(f"DEBUG: 添加中间件 {i}: {getattr(middleware, '__name__', str(middleware))}")
             call_next = partial(middleware, call_next=call_next)
 
         return call_next(merged_request)
@@ -76,5 +81,6 @@ def get_http_client(default_client: Type[HTTPClient]) -> HTTPClient:
     if not hasattr(get_http_client, "client"):
         get_http_client.client = default_client()
         headers = cache.get("headers")
+        
         get_http_client.client.session.headers.update(headers)
     return get_http_client.client
